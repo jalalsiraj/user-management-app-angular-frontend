@@ -1,0 +1,11 @@
+<div fxLayout="row" fxLayoutAlign="center center" class="background">
+    <mat-card class="login-card" fxLayout="column" fxLayoutGap="50px">
+        <h1 class="title">Welcome to the Portal</h1>
+        <div fxLayout="row" fxLayoutGap="20px" class="btn-group">
+            <button matFab extended (click)="navigateToLogin('admin')"> <mat-icon>person</mat-icon>Login as
+                Admin</button>
+            <button matFab extended (click)="navigateToLogin('user')"> <mat-icon>supervisor_account</mat-icon> Login as
+                User</button>
+        </div>
+    </mat-card>
+</div>

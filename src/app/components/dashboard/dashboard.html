@@ -1,0 +1,97 @@
+<div class="container">
+    @if(!isLoader){
+    <nav class="navbar" fxLayout="row" fxLayoutAlign="space-between center">
+        <div class="nav-left">
+            <span class="logo">Simple User Manager<span *ngIf="role=='admin'"> (Admin)</span></span>
+        </div>
+        <div class="nav-right">
+            <button (click)="logout()" class="logout-btn">Logout</button>
+        </div>
+    </nav>
+    <div class="page-container" fxLayout="column" fxLayoutGap="60px">
+        <h1 class="name">Welcome <span style="color: white;">{{userDetails.firstName}} </span>
+        </h1>
+        @if(role == 'admin'){
+        <div class="mat-elevation-z8" class="user-list">
+            <table mat-table [dataSource]="usersList">
+
+                <ng-container matColumnDef="firstName">
+                    <th mat-header-cell *matHeaderCellDef> First Name </th>
+                    <td mat-cell *matCellDef="let element"> {{element.firstName}} </td>
+                </ng-container>
+
+
+                <ng-container matColumnDef="lastName">
+                    <th mat-header-cell *matHeaderCellDef> Last Name </th>
+                    <td mat-cell *matCellDef="let element"> {{element.lastName}} </td>
+                </ng-container>
+
+                <ng-container matColumnDef="email">
+                    <th mat-header-cell *matHeaderCellDef> Email </th>
+                    <td mat-cell *matCellDef="let element"> {{element.email}} </td>
+                </ng-container>
+
+                <ng-container matColumnDef="dob">
+                    <th mat-header-cell *matHeaderCellDef> DOB </th>
+                    <td mat-cell *matCellDef="let element"> {{element.dateOfBirth | date}} </td>
+                </ng-container>
+
+                <!-- <ng-container matColumnDef="actions">
+                    <mat-header-cell *matHeaderCellDef> Actions </mat-header-cell>
+                    <mat-cell *matCellDef="let element">
+                        <mat-icon>edit</mat-icon>
+                        <mat-icon>delete</mat-icon>
+                    </mat-cell>
+                </ng-container> -->
+
+                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+            </table>
+
+            <mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons aria-label="Select page of users">
+            </mat-paginator>
+        </div>
+        <p>Actions for admin can be added</p>
+        }@else {
+        <mat-card class="user-details-card">
+            <mat-card-header style="text-align: center; margin-bottom: 10px; margin-left: 20px;">
+                <h2 style="color: #475C6C;">My Details</h2>
+            </mat-card-header>
+            <mat-card-content>
+                <div fxLayout="column" fxLayoutGap="30px" fxLayoutAlign="center center">
+                    <div class="field" fxLayout="row" fxLayoutAlign="space-around center">
+                        <h3 fxFlex="40%">First name</h3>
+                        <p fxFlex="50%">{{userDetails.firstName}}</p>
+                    </div>
+                    <div class="field" fxLayout="row" fxLayoutAlign="space-around center">
+                        <h3 fxFlex="40%">Last name</h3>
+                        <p fxFlex="50%">{{userDetails.lastName}}</p>
+                    </div>
+                    <div class="field" fxLayout="row" fxLayoutAlign="space-around center">
+                        <h3 fxFlex="40%">Email</h3>
+                        <p fxFlex="50%">{{userDetails.email}}</p>
+                    </div>
+                    <div class="field" fxLayout="row" fxLayoutAlign="space-around center">
+                        <h3 fxFlex="40%">Alternate Email</h3>
+                        <p fxFlex="50%">{{userDetails.alternateEmail ? userDetails.alternateEmail : 'NA' }}</p>
+                    </div>
+                    <div class="field" fxLayout="row" fxLayoutAlign="space-around center">
+                        <h3 fxFlex="40%">DOB</h3>
+                        <p fxFlex="50%">{{userDetails.dateOfBirth | date}}</p>
+                    </div>
+                    <div class="field" fxLayout="row" fxLayoutAlign="space-around center">
+                        <h3 fxFlex="40%">Status</h3>
+                        <p fxFlex="50%" style=" font-weight: bold;"
+                            [ngStyle]="userDetails.isActive ? {'color': 'green'} : {'color': 'red'}">
+                            {{userDetails.isActive ?
+                            'Active':
+                            'Inactive'}}</p>
+                    </div>
+                </div>
+            </mat-card-content>
+        </mat-card>
+        }
+    </div>
+
+    }
+</div>
